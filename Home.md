@@ -15,5 +15,11 @@ Als nächstes hatte ich mir die Projektanforderungen angeschaut welche folgende 
 
 ## Projektbeschreibung
 In diesem Projekt habe ich mich für eine JavaFX anwendung entschieden, da ich schon mehrere Web-Application mit Typescript und Python (Django) geschrieben habe und daher etwas neues für das Projekt probieren wollte. Die Anwendung sollte dem Geschäftsführer dazu dienen Bestellung aufnehmen zu können und verwalten zu können. Sowie neue Produkte und Kunden verwalten zu können. Was in diesem Projekt noch nicht in Angriff genommen wurde, ist es auch den Lagerbestand in Betracht zu ziehen. 
-Als erstes habe ich ein ERM erstellt um übersicht über die benötigten Tabellen zu erhalten. 
+Als erstes habe ich ein ERM erstellt um übersicht über die benötigten Tabellen zu erhalten (ERM.png im Ordner Dokumentation in groß). 
+![](https://github.com/Hamudah/DB2_Project/blob/master/Dokumentation/ERM.png)
+
+In der Tabelle "Product" werden alle Daten zu dem Produkt gespeichert. Man hat eine eindeutige Product_Id, den Namen des Produktes, aus was das Produkt besteht, eine kurze Beschreibung zum Produkt und den Nettopreis. Die Tabelle "Customer" enthält die Typischen Kundendaten wie, KundenId, Kunden Name und Vorname, Addresse, Stadt, Land und ob Sie einer Firma angehörig sind. In der Tabelle "Order", werden die Daten einer Bestellung gespeichert, wie die orderId, productId als Foreign Key, customerId als Foreign Key, der Bruttopreis, Nettopreis und Datum der Bestellung. 
+
+Eine Bestellung kann ein oder mehrere Produkte beinhalten
+
 
