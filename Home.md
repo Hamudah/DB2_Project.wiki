@@ -30,7 +30,44 @@ In dem Tab "OrderLog" werden alle Orders gespeichert, damit man diese zurückver
 
 Im "Update Customer" und "Update Product" kann man Kunden und Produkte in die Datenbank einfügen. Dort hat man die Option neue Kunden und Produkte einzutragen, zu löschen oder zu suchen.
 
+Geplant war ein Trigger der fertige Bestellungen aus dem "Order" Tabelle löscht und in finishedOrder einfügt. Da aktuell noch einige Probleme bestehen, kann dies nicht implementiert und getestet werden. 
+
 Leider funktioniert die Anwendung noch nicht, da es zu viele Fehler gibt. Aktuell kann man Produkte und Kunden eintragen und sich ausgeben lassen. Die Daten werden in der Datenbank gespeichert und in der GUI angezeigt. Aktuell fehlen noch die Trigger und Cursor funktionen. Es wurde geplant eine Stored Procedure zu verwenden um Orders die abgeliefert wurden aus der Order liste zu löschen und eine Cursor der über die OrderLog drüber schaut um zu schauen ob die Netto und Brutto preise auch stimmen und keine Fehler vorhanden sind. Da es schon früher probleme gab und man keine Order abschließen konnte, konnte dies noch nicht implementiert und getestet werden.
+
+##Trigger 1
+Dieser Trigger soll aktuell dazu dienen die Bestellungen die fertig sind aus den beiden Tabellen Order und OrderedItems zu löschen.
+
+USE SWB_DB2_Projekt;
+
+GO
+CREATE TRIGGER Adel_createTrigger
+on Adel_order
+instead of DELETE
+as 
+Begin
+	Delete From Adel_order where orderId in (select orderId from deleted)
+	Delete From Adel_orderedItems where orderId in (select orderId from deleted)
+END
+GO
+
+##Trigger 2
+Dieser Trigger sollte dazu dienen wenn man eine Bestellung aufnehmen will, aber keine Kundennummer hat, dass dann die Bestellung nicht aufgenommen werden kann und eine Meldung kommt. 
+
+GO 
+create Trigger Adel_TriggerCheckCustomer
+on Adel_order
+after insert
+as 
+if EXISTS (select * from Adel_order as o
+		   join Adel_customer as c
+		   on o.customerId = c.customerId
+		   where c.customerId != 0
+		   )
+Begin
+RAISERROR ('Customer is not in the Databank! Please enter customer information before ordering a product.', 16 , 1)	;
+Rollback transaction; Return end;
+
+Beide Trigger konnten nicht getestet werden, da die Features der UI nicht richtig funktionieren. 
 
 ## Schwierigkeiten 
 Die größte Schwierigkeit für mich bestand daran in der kurzen Zeit mich in JavaFX einzulesen, da ich vorher noch nie damit gearbeitet haben. Da parallel noch das Softwareprojekt im 4 Semester läuft, war die Zeit sehr begrenzt. Ein weiteres problem bestand daran, dass es kaum aktuelle Beispiele zu diesem Thema gefunden wurden, wie man eine einfach JavaFX Anwendung mit der Datenbank verbinden kann und SQL einbaut. Nachdem ich einige Tutorials mir angeschaut hatte, war mir ungefähr klar wie das Gerüst für das Projekt aussehen muss. Eine weitere Schwierigkeit war, das sich die Logik im laufe des Projektes immer wieder geändert hatte, sowie auch die Tabellen für das Projekt, da ich änderung vornehmen musste und immer wieder anpassen musste. Zudem war eine genaue Planung schwierig, da es neben dem Projekt vom 4. Semester das zweite mal ist wo ich ein freies Projekt selber erarbeiten muss, in einem Bereich wo ich noch keine Erfahrung drin habe. 
