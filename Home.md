@@ -53,7 +53,8 @@ GO
 ##Trigger 2
 Dieser Trigger sollte dazu dienen wenn man eine Bestellung aufnehmen will, aber keine Kundennummer hat, dass dann die Bestellung nicht aufgenommen werden kann und eine Meldung kommt. 
 
-GO 
+```
+
 create Trigger Adel_TriggerCheckCustomer
 on Adel_order
 after insert
@@ -64,8 +65,10 @@ if EXISTS (select * from Adel_order as o
 		   where c.customerId != 0
 		   )
 Begin
-RAISERROR ('Customer is not in the Databank! Please enter customer information before ordering a product.', 16 , 1)	;
-Rollback transaction; Return end;
+RAISERROR ('Customer is not in the Databank! Please enter customer information before ordering a product.', 16 , 1);
+Rollback transaction; 
+Return end;
+```
 
 Beide Trigger konnten nicht getestet werden, da die Features der UI nicht richtig funktionieren. 
 
