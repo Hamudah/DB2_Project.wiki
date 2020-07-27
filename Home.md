@@ -38,7 +38,7 @@ Leider funktioniert die Anwendung noch nicht, da es zu viele Fehler gibt. Aktuel
 Dieser Trigger soll aktuell dazu dienen die Bestellungen die fertig sind aus den beiden Tabellen Order und OrderedItems zu löschen.
 
 USE SWB_DB2_Projekt;
-
+```
 GO
 CREATE TRIGGER Adel_createTrigger
 on Adel_order
@@ -49,6 +49,7 @@ Begin
 	Delete From Adel_orderedItems where orderId in (select orderId from deleted)
 END
 GO
+```
 
 ##Trigger 2
 Dieser Trigger sollte dazu dienen wenn man eine Bestellung aufnehmen will, aber keine Kundennummer hat, dass dann die Bestellung nicht aufgenommen werden kann und eine Meldung kommt. 
