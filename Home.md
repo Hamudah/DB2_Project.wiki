@@ -105,7 +105,7 @@ BEGIN
 END
 ```
 
-##Trigger 1
+## Trigger 1
 Dieser Trigger soll aktuell dazu dienen die Bestellungen die fertig sind aus den beiden Tabellen Order und OrderedItems zu löschen.
 ```
 USE SWB_DB2_Projekt;
@@ -122,7 +122,7 @@ END
 GO
 ```
 
-##Trigger 2
+## Trigger 2
 Dieser Trigger sollte dazu dienen wenn man eine Bestellung aufnehmen will, aber keine Kundennummer hat, dass dann die Bestellung nicht aufgenommen werden kann und eine Meldung kommt. 
 
 ```
