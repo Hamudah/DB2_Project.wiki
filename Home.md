@@ -34,7 +34,7 @@ Geplant war ein Trigger der fertige Bestellungen aus dem "Order" Tabelle löscht
 
 Leider funktioniert die Anwendung noch nicht, da es zu viele Fehler gibt. Aktuell kann man Produkte und Kunden eintragen und sich ausgeben lassen. Die Daten werden in der Datenbank gespeichert und in der GUI angezeigt. Es wurde geplant eine Stored Procedure zu verwenden um Orders die abgeliefert wurden aus der Order liste zu löschen und eine Cursor der über die OrderLog drüber schaut um zu schauen ob die Netto und Brutto preise auch stimmen und keine Fehler vorhanden sind. Da es schon früher probleme gab und man keine Order abschließen konnte, konnte dies noch nicht implementiert und getestet werden. Alternativ wurden andere Trigger erstellt. Aktuell kann man ein Produkt auswählen und der Warenkorb realisiert, dass ein Produkt eingefügt wurde, zeigt dies aber nicht richtig an. Es wird der Gesamtpreis in Netto und Brutto ausgegeben, aber man kann noch keine Bestellung ausgeben. Dies ist der aktuelle Stand der Anwendung. 
 
-##Stored Procedure 1
+## Stored Procedure 1
 Um die Tabellen aufeinmal zu erstellen und immer wieder erstellen zu können, wurde dieses Stored Procedure verwendet.
 ```
 USE [SWB_DB2_Projekt]
