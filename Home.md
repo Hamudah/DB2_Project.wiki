@@ -32,13 +32,84 @@ Im "Update Customer" und "Update Product" kann man Kunden und Produkte in die Da
 
 Geplant war ein Trigger der fertige Bestellungen aus dem "Order" Tabelle löscht und in finishedOrder einfügt. Da aktuell noch einige Probleme bestehen, kann dies nicht implementiert und getestet werden. 
 
-Leider funktioniert die Anwendung noch nicht, da es zu viele Fehler gibt. Aktuell kann man Produkte und Kunden eintragen und sich ausgeben lassen. Die Daten werden in der Datenbank gespeichert und in der GUI angezeigt. Aktuell fehlen noch die Trigger und Cursor funktionen. Es wurde geplant eine Stored Procedure zu verwenden um Orders die abgeliefert wurden aus der Order liste zu löschen und eine Cursor der über die OrderLog drüber schaut um zu schauen ob die Netto und Brutto preise auch stimmen und keine Fehler vorhanden sind. Da es schon früher probleme gab und man keine Order abschließen konnte, konnte dies noch nicht implementiert und getestet werden.
+Leider funktioniert die Anwendung noch nicht, da es zu viele Fehler gibt. Aktuell kann man Produkte und Kunden eintragen und sich ausgeben lassen. Die Daten werden in der Datenbank gespeichert und in der GUI angezeigt. Es wurde geplant eine Stored Procedure zu verwenden um Orders die abgeliefert wurden aus der Order liste zu löschen und eine Cursor der über die OrderLog drüber schaut um zu schauen ob die Netto und Brutto preise auch stimmen und keine Fehler vorhanden sind. Da es schon früher probleme gab und man keine Order abschließen konnte, konnte dies noch nicht implementiert und getestet werden. Alternativ wurden andere Trigger erstellt. Aktuell kann man ein Produkt auswählen und der Warenkorb realisiert, dass ein Produkt eingefügt wurde, zeigt dies aber nicht richtig an. Es wird der Gesamtpreis in Netto und Brutto ausgegeben, aber man kann noch keine Bestellung ausgeben. Dies ist der aktuelle Stand der Anwendung. 
+
+##Stored Procedure 1
+Um die Tabellen aufeinmal zu erstellen und immer wieder erstellen zu können, wurde dieses Stored Procedure verwendet.
+```
+USE [SWB_DB2_Projekt]
+GO
+/****** Object:  StoredProcedure [dbo].[Adel_createTables]    Script Date: 28.07.2020 12:58:16 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+ALTER PROCEDURE [dbo].[Adel_createTables]
+as
+if NOT EXISTS (select * from sysobjects Where name = 'Adel_order')
+
+begin
+create table [dbo].[Adel_customer](
+	customerId int IDENTITY(1,1) Primary Key,
+	surname varchar(255) not null,
+	name varchar(255) not null,
+	address varchar(255) not null,
+	city varchar(255) not null,
+	country varchar(255) not null,
+	company varchar(255) 
+)	
+create table [dbo].[Adel_product](
+	productId int IDENTITY(1,1) Primary Key,
+	name varchar(255) not null,
+	material varchar(255) not null,
+	description varchar(255) not null,
+	netPrice float,
+)
+create table[dbo].[Adel_orderedItems](
+	orderedItemsId int Primary Key,
+	orderId int FOREIGN KEY REFERENCES Adel_customer(customerId),
+	productId int FOREIGN KEY REFERENCES Adel_product(productId),
+	orderAmount int,
+	name varchar(255),
+)
+create table[dbo].[Adel_order](
+	orderId int identity(1,1) primary key,
+	orderedItemsId int FOREIGN KEY REFERENCES Adel_orderedItems(orderedItemsId),
+	customerId int FOREIGN KEY REFERENCES Adel_customer(customerId),
+	grossTotal float,
+	netTotal float,
+	orderDate Date
+)
+
+end
+```
+## Stored Procedure 2
+Um die Tabellen aufeinmal zu löschen, wenn man änderungen vornehmen will, wurde dieses Stored Procedure geschrieben.
+
+```
+USE [SWB_DB2_Projekt]
+GO
+/****** Object:  StoredProcedure [dbo].[Adel_dropTables]    Script Date: 28.07.2020 12:59:32 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+ALTER PROCEDURE 
+[dbo].[Adel_dropTables]
+AS 
+BEGIN
+	DROP TABLE Adel_customer
+	DROP TABLE Adel_order
+	DROP TABLE Adel_orderedItems
+	DROP TABLE Adel_product
+END
+```
 
 ##Trigger 1
 Dieser Trigger soll aktuell dazu dienen die Bestellungen die fertig sind aus den beiden Tabellen Order und OrderedItems zu löschen.
-
-USE SWB_DB2_Projekt;
 ```
+USE SWB_DB2_Projekt;
+
 GO
 CREATE TRIGGER Adel_createTrigger
 on Adel_order
