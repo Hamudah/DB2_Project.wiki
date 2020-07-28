@@ -152,7 +152,8 @@ Als Fazit kann ich schließen, dass letztenendlich mehr Zeit und eine bessere Pl
 Erfahrung gesammelt:
 1. Java-Programmierung
 >* Kapselung von Daten und Logik in Klassen und Packages
->* Objekt-Orientieres Programmieren     
+>* Objekt-Orientieres Programmieren
+>* Fehlersuche mit dem Debugging, da es einige Probleme gab     
 2. JavaFX
 >* Umgang mit JavaFX Controller und verknüpfung mit verschiedenen Daten und Klassen
 >* TableViews, TableColumns, Buttons, Textfield, SplitPanes, TabPanes
